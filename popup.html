@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TFB • DEADLY EDGE</title>
+  <style>
+    :root {
+      --bg: #0b0a0c;
+      --surface: #141117;
+      --panel: #1c1921;
+      --ink: #f0e6f6;
+      --muted: #9288a5;
+      --line: #2d2733;
+      --deadly: #d6483c;
+      --deadly-glow: #ff5e4d;
+      --void: #6b21a8;
+      --void-bright: #a855f7;
+      --neon-pulse: #f97316;
+      --shadow-deep: 0 18px 40px rgba(0, 0, 0, 0.8);
+      --edge: #1f1a24;
+      --input-bg: #0f0c13;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      width: 380px;
+      margin: 0;
+      background: var(--bg);
+      background-image:
+        radial-gradient(circle at 20% 10%, rgba(168, 85, 247, 0.09) 0%, transparent 45%),
+        radial-gradient(circle at 90% 70%, rgba(214, 72, 60, 0.12) 0%, transparent 50%),
+        repeating-linear-gradient(45deg, rgba(255, 94, 77, 0.02) 0px, rgba(255, 94, 77, 0.02) 2px, transparent 2px, transparent 8px);
+      color: var(--ink);
+      font-family: 'Segoe UI', 'JetBrains Mono', 'Fira Code', monospace;
+      letter-spacing: 0.3px;
+      border: 1px solid #2d1f30;
+      box-shadow: inset 0 0 40px rgba(0,0,0,0.9);
+    }
+
+    main {
+      padding: 20px 18px 18px;
+      backdrop-filter: blur(2px);
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid #31283a;
+      padding-bottom: 14px;
+      position: relative;
+    }
+
+    .brand-icon {
+      width: 46px;
+      height: 46px;
+      background: #0b0a0e;
+      border: 1px solid #5b3a6b;
+      border-radius: 4px;
+      box-shadow: 0 0 18px #a855f766, 0 6px 14px black;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 4px 6px #000);
+      overflow: hidden;
+    }
+
+    .brand-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .skull-svg {
+      width: 30px;
+      height: 30px;
+      fill: none;
+      stroke: #f97316;
+      stroke-width: 1.8;
+    }
+
+    h1 {
+      font-size: 21px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #ecd9f0;
+      text-shadow: 0 0 12px #c2410c, 0 2px 0 #3b0c1c;
+      line-height: 1.1;
+    }
+
+    .subtitle {
+      font-size: 11px;
+      font-weight: 600;
+      color: #bd8b9c;
+      text-transform: uppercase;
+      letter-spacing: 1.8px;
+      margin-top: 2px;
+    }
+
+    form {
+      display: grid;
+      gap: 14px;
+    }
+
+    label,
+    fieldset {
+      display: grid;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      color: #c9b8d4;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    input {
+      width: 100%;
+      min-height: 40px;
+      background: var(--input-bg);
+      border: 1px solid #372f3f;
+      border-radius: 4px;
+      color: #fadfda;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      padding: 8px 12px;
+      outline: none;
+      transition: 0.2s ease;
+      box-shadow: inset 0 2px 8px rgba(0,0,0,0.7);
+    }
+
+    input:focus {
+      border-color: var(--deadly-glow);
+      box-shadow: 0 0 14px #d6483c, inset 0 1px 6px black;
+      background: #120e16;
+    }
+
+    input::placeholder {
+      color: #5a4b64;
+      font-size: 11px;
+    }
+
+    .check {
+      display: grid;
+      grid-template-columns: 20px 1fr;
+      gap: 10px;
+      align-items: start;
+      color: #cfc2db;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: none;
+      letter-spacing: 0.4px;
+    }
+
+    .check input {
+      min-height: 20px;
+      width: 20px;
+      accent-color: #d6483c;
+      box-shadow: 0 0 8px #ff5e4d;
+      margin-top: 1px;
+      background: #1b121f;
+      border-radius: 2px;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    button {
+      min-height: 44px;
+      border: 1px solid #392f40;
+      border-radius: 4px;
+      background: #1a151e;
+      color: #dbcaeb;
+      font-family: 'Segoe UI', monospace;
+      font-size: 14px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 4px 0 #0b070e, 0 10px 18px rgba(0,0,0,0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    #startButton {
+      background: #1f1322;
+      border-color: #a53f2c;
+      color: #ffab91;
+      text-shadow: 0 0 6px #d6483c;
+      box-shadow: 0 0 14px #d6483c55, 0 4px 0 #3e1e1a;
+    }
+
+    #startButton:hover:not(:disabled) {
+      background: #2a1829;
+      border-color: #ff5e4d;
+      color: white;
+      box-shadow: 0 0 26px #d6483c, 0 4px 0 #571f1f;
+    }
+
+    #stopButton {
+      background: #18131c;
+      border-color: #493e4f;
+      color: #bbaacc;
+    }
+
+    #stopButton:hover:not(:disabled) {
+      border-color: #af5f4c;
+      background: #231c26;
+      color: #f5e0e0;
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      box-shadow: 0 2px 0 #1f1a22;
+      cursor: not-allowed;
+      filter: grayscale(0.5);
+    }
+
+    .status {
+      margin-top: 20px;
+      padding: 16px 14px;
+      border: 1px solid #382a3c;
+      border-radius: 6px;
+      background: #0e0b11e0;
+      backdrop-filter: blur(14px);
+      box-shadow: var(--shadow-deep), inset 0 0 30px rgba(214, 72, 60, 0.08);
+    }
+
+    .status-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 26px;
+      border-radius: 3px;
+      background: #1f1824;
+      color: #b7a2c7;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 12px;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      border: 1px solid #382b41;
+    }
+
+    .pill.running,
+    .pill.looping {
+      background: #281c24;
+      border-color: #c2543a;
+      color: #ffb7a5;
+      box-shadow: 0 0 15px #c2492d;
+    }
+
+    .pill.stopped,
+    .pill.error {
+      background: #1b1218;
+      border-color: #7f3a3a;
+      color: #f28b82;
+      box-shadow: 0 0 12px #b33a2c;
+    }
+
+    .progress-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #b7a0c9;
+      font-family: monospace;
+    }
+
+    progress {
+      width: 100%;
+      height: 8px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #20182a;
+      border: 1px solid #392e42;
+      box-shadow: inset 0 2px 6px black;
+    }
+
+    progress::-webkit-progress-bar {
+      background: #17111f;
+    }
+
+    progress::-webkit-progress-value {
+      background: linear-gradient(90deg, #b84a2c, #f97316, #ff5e4d);
+      box-shadow: 0 0 14px #f97316;
+      border-radius: 10px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .stat {
+      background: #0e0a13;
+      border: 1px solid #2f2438;
+      border-radius: 5px;
+      padding: 10px 6px;
+      text-align: center;
+      box-shadow: inset 0 2px 7px black;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 22px;
+      font-weight: 700;
+      color: #ffbfa0;
+      text-shadow: 0 0 10px #d6483c;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .stat span {
+      font-size: 10px;
+      font-weight: 700;
+      color: #9b85ab;
+      letter-spacing: 1px;
+      margin-top: 5px;
+    }
+
+    .diagnostics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .diagnostic,
+    .code-panel {
+      background: #0e0a13;
+      border: 1px solid #2f2438;
+      border-radius: 5px;
+      box-shadow: inset 0 2px 7px black;
+    }
+
+    .diagnostic {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 34px;
+      padding: 8px 10px;
+    }
+
+    .diagnostic span,
+    .code-title {
+      color: #9b85ab;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .diagnostic strong {
+      color: #ffbfa0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      text-shadow: 0 0 8px #d6483c;
+    }
+
+    .code-panel {
+      margin-top: 10px;
+      padding: 10px;
+    }
+
+    .code-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      min-height: 25px;
+      margin-top: 8px;
+      color: #735f82;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+    }
+
+    .code-chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 24px;
+      border: 1px solid #49314d;
+      border-radius: 3px;
+      background: #17101b;
+      color: #ffbfa0;
+      padding: 4px 7px;
+      box-shadow: 0 0 8px rgba(214, 72, 60, 0.25);
+    }
+
+    .message {
+      margin-top: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #cbb6e0;
+      min-height: 18px;
+      word-break: break-word;
+      font-family: monospace;
+      border-left: 3px solid #d6483c;
+      padding-left: 12px;
+    }
+
+    .message.error {
+      color: #ffb4ab;
+      font-weight: 700;
+      text-shadow: 0 0 6px black;
+      border-left-color: #ff5e4d;
+    }
+
+    .deadly-mark {
+      color: #f97316;
+      margin-right: 4px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="brand-icon">
+        <svg class="skull-svg" viewBox="0 0 24 24" stroke="currentColor">
+          <path d="M12 2C9.5 2 7 3.5 6 5.5C4.5 8 5 12 5 14C5 16 4 18 3 19H21C20 18 19 16 19 14C19 12 19.5 8 18 5.5C17 3.5 14.5 2 12 2Z" stroke-linecap="round"/>
+          <circle cx="9" cy="11" r="1.5" fill="#f97316" stroke="none"/>
+          <circle cx="15" cy="11" r="1.5" fill="#f97316" stroke="none"/>
+          <path d="M9 15.5C10 16.8 11.2 17.2 12 17.2C12.8 17.2 14 16.8 15 15.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <h1>TFB<span class="deadly-mark">◈</span>TESTER</h1>
+        <p class="subtitle">Authorized request checks</p>
+      </div>
+    </header>
+
+    <form id="testForm">
+      <label>
+        Target URL
+        <input id="targetUrl" name="targetUrl" type="url" placeholder="https://example.com/" required>
+      </label>
+
+      <div class="row">
+        <label>
+          Requests/min
+          <input id="requestsPerMinute" name="requestsPerMinute" type="number" min="1" max="12000" value="60" required>
+        </label>
+
+        <label>
+          Seconds
+          <input id="durationSeconds" name="durationSeconds" type="number" min="1" max="43200000" value="10" required>
+        </label>
+      </div>
+
+      <fieldset>
+        Basic auth
+        <div class="row">
+          <input id="username" name="username" autocomplete="off" placeholder="Username">
+          <input id="password" name="password" autocomplete="off" placeholder="Password" type="password">
+        </div>
+      </fieldset>
+
+      <label class="check">
+        <input id="loop" name="loop" type="checkbox">
+        <span>Loop until I click Stop.</span>
+      </label>
+
+      <label class="check">
+        <input id="authorized" name="authorized" type="checkbox" required>
+        <span>I have permission to test this target.</span>
+      </label>
+
+      <div class="buttons">
+        <button id="startButton" type="submit">◈ EXECUTE</button>
+        <button id="stopButton" type="button" disabled>■ ABORT</button>
+      </div>
+    </form>
+
+    <section class="status" aria-live="polite">
+      <div class="status-top">
+        <span id="state" class="pill">Idle</span>
+        <span id="progressLabel" class="progress-label">0 / 0</span>
+      </div>
+      <progress id="progress" value="0" max="1"></progress>
+      <div class="stats">
+        <div class="stat">
+          <strong id="completed">0</strong>
+          <span>OK</span>
+        </div>
+        <div class="stat">
+          <strong id="failed">0</strong>
+          <span>Failed</span>
+        </div>
+        <div class="stat">
+          <strong id="inFlight">0</strong>
+          <span>Active</span>
+        </div>
+      </div>
+      <div class="diagnostics">
+        <div class="diagnostic">
+          <span>Timeouts</span>
+          <strong id="timeouts">0</strong>
+        </div>
+        <div class="diagnostic">
+          <span>Network</span>
+          <strong id="networkErrors">0</strong>
+        </div>
+      </div>
+      <div class="code-panel">
+        <div class="code-title">HTTP status codes</div>
+        <div id="statusCodes" class="code-list">None yet</div>
+      </div>
+      <p id="message" class="message"></p>
+    </section>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>
